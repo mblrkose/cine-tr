@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { font-family: Inter, system-ui, 'Segoe UI', sans-serif; background: #07070c; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #26263a; border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition; }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-rose-500 active:scale-[.98]; }
+  .btn-ghost { @apply btn bg-white/10 text-white hover:bg-white/20; }
+  .input { @apply w-full rounded-xl border border-edge bg-panel px-4 py-2.5 text-sm text-white outline-none placeholder:text-white/35 focus:border-accent; }
+  .card-surface { @apply rounded-2xl border border-edge bg-panel; }
+}
+
+.fade-in { animation: fadeIn .28s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
